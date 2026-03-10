@@ -1,0 +1,368 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:BloodDonationApp"
+             x:Class="BloodDonationApp.MainPage"
+             Title="Blood Link BD"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource AppBackground}">
+
+    <ContentPage.Resources>
+        <Style x:Key="SectionTitleStyle" TargetType="Label">
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        </Style>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="Margin" Value="0,0,0,16" />
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="28" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Shadow">
+                <Setter.Value>
+                    <Shadow Brush="#18000000" Offset="0,12" Radius="24" Opacity="0.7" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FieldLabelStyle" TargetType="Label">
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextColor" Value="{StaticResource MutedInk}" />
+            <Setter Property="Margin" Value="0,10,0,6" />
+        </Style>
+        <Style x:Key="InputBorderStyle" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{StaticResource SoftRose}" />
+            <Setter Property="Stroke" Value="{StaticResource CardStroke}" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="Padding" Value="14,6" />
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="18" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Padding" Value="18,16" />
+        </Style>
+        <Style x:Key="ChipButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource SoftRose}" />
+            <Setter Property="TextColor" Value="{StaticResource Primary}" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="14,10" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <BoxView HeightRequest="260" WidthRequest="260" HorizontalOptions="End" VerticalOptions="Start" Margin="0,-110,-60,0" Opacity="0.7">
+            <BoxView.Background>
+                <RadialGradientBrush Center="0.5,0.5" Radius="0.9">
+                    <GradientStop Color="#FFD0D8" Offset="0.2" />
+                    <GradientStop Color="#FFF5F6" Offset="1.0" />
+                </RadialGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="22,26,22,34" Spacing="0">
+                <Border Style="{StaticResource CardStyle}" Background="{StaticResource HeroGradientBrush}" StrokeThickness="0">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Blood Link BD"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="30"
+                               TextColor="White" />
+                        <Label Text="A Bangladesh-first blood donor app concept built in .NET MAUI."
+                               FontSize="15"
+                               TextColor="#FFF0F1"
+                               LineBreakMode="WordWrap" />
+                        <Border BackgroundColor="#22FFFFFF" StrokeThickness="0" Padding="12,8" HorizontalOptions="Start">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="18" />
+                            </Border.StrokeShape>
+                            <Label Text="Fast login, simple donor discovery, editable profile"
+                                   TextColor="White"
+                                   FontSize="12"
+                                   FontFamily="OpenSansSemibold" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout x:Name="LoginView" IsVisible="True">
+                    <Border Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout>
+                            <Label Text="Login" Style="{StaticResource SectionTitleStyle}" />
+                            <Label Text="Use phone number and password to access the donor dashboard."
+                                   TextColor="{StaticResource BodyText}"
+                                   Margin="0,4,0,0" />
+
+                            <Label Text="Phone Number" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Style="{StaticResource InputBorderStyle}">
+                                <Entry x:Name="LoginPhoneEntry" Placeholder="01XXXXXXXXX" Keyboard="Telephone" />
+                            </Border>
+
+                            <Label Text="Password" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Style="{StaticResource InputBorderStyle}">
+                                <Entry x:Name="LoginPasswordEntry" Placeholder="Enter password" IsPassword="True" />
+                            </Border>
+
+                            <Label x:Name="LoginErrorLabel" IsVisible="False" TextColor="{StaticResource Error}" Margin="0,12,0,0" />
+
+                            <Button Text="Login"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Margin="0,18,0,0"
+                                    Clicked="OnLoginClicked" />
+
+                            <Label Text="Demo: 01711001122 / 123456"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="{StaticResource BodyText}"
+                                   Margin="0,12,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                        <Label Text="Need a new account?" TextColor="{StaticResource BodyText}" />
+                        <Button Text="Register"
+                                Style="{StaticResource ChipButtonStyle}"
+                                Clicked="OnGoToRegisterClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="RegisterView" IsVisible="False">
+                    <Border Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout>
+                            <Label Text="Registration" Style="{StaticResource SectionTitleStyle}" />
+                            <Label Text="First name, phone number, and password are required."
+                                   TextColor="{StaticResource BodyText}"
+                                   Margin="0,4,0,0" />
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                <VerticalStackLayout>
+                                    <Label Text="First Name *" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border Style="{StaticResource InputBorderStyle}">
+                                        <Entry x:Name="RegisterFirstNameEntry" Placeholder="First name" />
+                                    </Border>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="Last Name" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border Style="{StaticResource InputBorderStyle}">
+                                        <Entry x:Name="RegisterLastNameEntry" Placeholder="Last name" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Label Text="Phone Number *" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Style="{StaticResource InputBorderStyle}">
+                                <Entry x:Name="RegisterPhoneEntry" Placeholder="01XXXXXXXXX" Keyboard="Telephone" />
+                            </Border>
+
+                            <Label Text="Password *" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Style="{StaticResource InputBorderStyle}">
+                                <Entry x:Name="RegisterPasswordEntry" Placeholder="Create password" IsPassword="True" />
+                            </Border>
+
+                            <Label Text="Email" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Style="{StaticResource InputBorderStyle}">
+                                <Entry x:Name="RegisterEmailEntry" Placeholder="name@example.com" Keyboard="Email" />
+                            </Border>
+
+                            <Label Text="User Type" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Style="{StaticResource InputBorderStyle}">
+                                <Picker x:Name="RegisterRolePicker" />
+                            </Border>
+
+                            <Label x:Name="RegisterErrorLabel" IsVisible="False" TextColor="{StaticResource Error}" Margin="0,12,0,0" />
+
+                            <Button Text="Create account"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Margin="0,18,0,0"
+                                    Clicked="OnRegisterClicked" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                        <Label Text="Already registered?" TextColor="{StaticResource BodyText}" />
+                        <Button Text="Back to login"
+                                Style="{StaticResource ChipButtonStyle}"
+                                Clicked="OnGoToLoginClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="DashboardView" IsVisible="False" Spacing="0">
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,18">
+                        <VerticalStackLayout>
+                            <Label x:Name="WelcomeLabel" Text="Welcome" Style="{StaticResource SectionTitleStyle}" />
+                            <Label Text="Find donors and keep your own details updated."
+                                   TextColor="{StaticResource BodyText}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1"
+                                Text="Logout"
+                                Style="{StaticResource ChipButtonStyle}"
+                                VerticalOptions="Start"
+                                Clicked="OnLogoutClicked" />
+                    </Grid>
+
+                    <Border Style="{StaticResource CardStyle}" Background="{StaticResource HeroGradientBrush}" StrokeThickness="0">
+                        <Grid ColumnDefinitions="84,*" ColumnSpacing="16">
+                            <Border HeightRequest="84" WidthRequest="84" BackgroundColor="#22FFFFFF" StrokeThickness="0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="28" />
+                                </Border.StrokeShape>
+                                <Label x:Name="ProfileInitialsLabel"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="28"
+                                       TextColor="White" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                <Label x:Name="ProfileNameLabel" FontFamily="OpenSansSemibold" FontSize="22" TextColor="White" />
+                                <Label x:Name="ProfileRoleBloodLabel" TextColor="#FFF0F1" />
+                                <Label x:Name="ProfileAddressLabel" TextColor="#FFF0F1" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <Label Text="Donor List" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,12" />
+                    <CollectionView x:Name="DonorCollectionView" SelectionMode="None" Margin="0,0,0,10">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:DonorProfile">
+                                <Border Style="{StaticResource CardStyle}" Padding="16" Margin="0,0,0,12">
+                                    <Grid ColumnDefinitions="58,*,Auto" ColumnSpacing="14">
+                                        <Border HeightRequest="58" WidthRequest="58" BackgroundColor="{StaticResource SoftRose}" StrokeThickness="0">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="18" />
+                                            </Border.StrokeShape>
+                                            <Label Text="{Binding Initials}"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"
+                                                   FontFamily="OpenSansSemibold"
+                                                   FontSize="18"
+                                                   TextColor="{StaticResource Primary}" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                            <Label Text="{Binding FullName}" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Ink}" />
+                                            <Label Text="{Binding BloodGroup}" TextColor="{StaticResource Primary}" FontFamily="OpenSansSemibold" />
+                                            <Label Text="{Binding Phone}" TextColor="{StaticResource BodyText}" />
+                                            <Label Text="{Binding ShortAddress}" TextColor="{StaticResource BodyText}" />
+                                        </VerticalStackLayout>
+                                        <Border Grid.Column="2" BackgroundColor="{StaticResource SoftRose}" StrokeThickness="0" Padding="12,8" VerticalOptions="Start">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="16" />
+                                            </Border.StrokeShape>
+                                            <Label Text="{Binding Role}" FontFamily="OpenSansSemibold" FontSize="12" TextColor="{StaticResource Primary}" />
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label Text="Update Your Information" Style="{StaticResource SectionTitleStyle}" Margin="0,8,0,12" />
+                    <Border Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout>
+                            <Label Text="Photo URL" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Style="{StaticResource InputBorderStyle}">
+                                <Entry x:Name="PhotoUrlEntry" Placeholder="Paste a profile photo URL"
+                                       TextChanged="OnProfileTextChanged" />
+                            </Border>
+
+                            <Label Text="Blood Group" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Style="{StaticResource InputBorderStyle}">
+                                <Picker x:Name="BloodGroupPicker" SelectedIndexChanged="OnBloodGroupChanged" />
+                            </Border>
+
+                            <Label Text="Full Address" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Style="{StaticResource InputBorderStyle}">
+                                <Editor x:Name="FullAddressEditor" Placeholder="House, road, area"
+                                        AutoSize="TextChanges"
+                                        TextChanged="OnProfileTextChanged" />
+                            </Border>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                <VerticalStackLayout>
+                                    <Label Text="Division" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border Style="{StaticResource InputBorderStyle}">
+                                        <Picker x:Name="DivisionPicker" SelectedIndexChanged="OnDivisionChanged" />
+                                    </Border>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="District" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border Style="{StaticResource InputBorderStyle}">
+                                        <Picker x:Name="DistrictPicker" SelectedIndexChanged="OnDistrictChanged" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                <VerticalStackLayout>
+                                    <Label Text="City" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border Style="{StaticResource InputBorderStyle}">
+                                        <Picker x:Name="CityPicker" SelectedIndexChanged="OnCityChanged" />
+                                    </Border>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="Village" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border Style="{StaticResource InputBorderStyle}">
+                                        <Picker x:Name="VillagePicker" SelectedIndexChanged="OnVillageChanged" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                <VerticalStackLayout>
+                                    <Label Text="Occupation" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border Style="{StaticResource InputBorderStyle}">
+                                        <Entry x:Name="OccupationEntry" Placeholder="Student, teacher, engineer"
+                                               TextChanged="OnProfileTextChanged" />
+                                    </Border>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="Weight" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border Style="{StaticResource InputBorderStyle}">
+                                        <Entry x:Name="WeightEntry" Placeholder="e.g. 62 kg"
+                                               TextChanged="OnProfileTextChanged" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                <VerticalStackLayout>
+                                    <Label Text="Last Donation" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border Style="{StaticResource InputBorderStyle}">
+                                        <Entry x:Name="LastDonationEntry" Placeholder="e.g. 15 Feb 2026"
+                                               TextChanged="OnProfileTextChanged" />
+                                    </Border>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="Availability" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border Style="{StaticResource InputBorderStyle}">
+                                        <Entry x:Name="AvailabilityEntry" Placeholder="Available now / evenings"
+                                               TextChanged="OnProfileTextChanged" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Label Text="Health Notes" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Style="{StaticResource InputBorderStyle}">
+                                <Editor x:Name="NotesEditor" Placeholder="Any emergency or donor notes"
+                                        AutoSize="TextChanges"
+                                        TextChanged="OnProfileTextChanged" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
